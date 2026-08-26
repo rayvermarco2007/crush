@@ -1,0 +1,386 @@
+/* ===================================================================
+   VINTAGE LOVE LETTER — palette & type tokens
+   =================================================================== */
+:root {
+    /* Backdrop — deep coffee to wine, like old velvet in candlelight */
+    --bg-1: #811212;
+    --bg-2: #9e2d2d;
+    --bg-3: #d4b8c2;
+
+    /* Paper & envelope — aged ivory through tobacco brown */
+    --paper: #f7f1e3;
+    --paper-mid: #ddc89a;
+    --paper-dark: #c2a877;
+    --paper-shadow: #8b6f47;
+
+    /* Accents */
+    --gold: #c9a227;
+    --gold-light: #e8cf8a;
+    --wine: #6e2236;
+    --wine-light: #8b3a4f;
+    --ink: #3d2b1f;
+    --ink-soft: #5c4632;
+
+    --text-main: #f3e9d2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+body {
+    /* Candlelit vintage backdrop */
+    background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-1));
+    background-size: 400% 400%;
+    animation: gradientBG 18s ease infinite;
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Soft vignette so the corners fall into shadow like an old photograph */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Faint film-grain so flat colour fields feel like paper, not plastic */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: radial-gradient(rgba(255,255,255,0.8) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Scene Management */
+.scene {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    z-index: 10;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 20;
+}
+
+/* Parchment card — replaces the old glass panel for every text scene */
+.glass-panel {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(139,111,71,0.18) 0%, transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(139,111,71,0.15) 0%, transparent 30%),
+        linear-gradient(var(--paper), var(--paper-mid));
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(201,162,39,0.35);
+    outline-offset: -6px;
+    border-radius: 6px;
+    padding: 44px 40px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.55), inset 0 0 50px rgba(139,111,71,0.25);
+    text-align: left;
+    color: var(--ink);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ===================================================================
+   ENVELOPE SCENE
+   =================================================================== */
+.envelope-container {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.instruction {
+    margin-top: 90px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Envelope body — ivory card stock with a thin gold piping */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 190px;
+    background: linear-gradient(160deg, var(--paper) 0%, var(--paper-mid) 100%);
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    box-shadow:
+        0 30px 55px rgba(0,0,0,0.55),
+        inset 0 0 0 4px rgba(236,224,192,0.6),
+        inset 0 0 30px rgba(139,111,71,0.3);
+}
+
+/* The flap — slightly deeper parchment, folds open on click */
+.flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 112px solid var(--paper-dark);
+    transform-origin: top;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,0.25));
+}
+
+/* Wax seal resting on the flap's point */
+.flap::after {
+    content: '❦';
+    position: absolute;
+    left: 50%;
+    top: 78px;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--wine-light), var(--wine) 70%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.45), inset 0 -3px 6px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,255,255,0.15);
+    color: var(--gold-light);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+/* Ribbon laid across the closed envelope */
+.envelope::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    margin-left: -11px;
+    background: linear-gradient(90deg, var(--wine), var(--wine-light) 45%, var(--wine));
+    box-shadow: 0 0 8px rgba(0,0,0,0.3);
+    z-index: 6;
+    transition: opacity 0.4s ease;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 150px solid var(--paper-mid);
+    border-right: 150px solid var(--paper-mid);
+    border-bottom: 100px solid var(--paper-dark);
+    z-index: 3;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.12);
+}
+
+/* Letter paper peeking out — aged, foxed parchment */
+.paper {
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+    width: 280px;
+    height: 168px;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(139,111,71,0.35) 0%, transparent 12%),
+        radial-gradient(circle at 75% 70%, rgba(139,111,71,0.3) 0%, transparent 15%),
+        radial-gradient(circle at 60% 15%, rgba(139,111,71,0.25) 0%, transparent 10%),
+        repeating-linear-gradient(rgba(139,111,71,0.06) 0px, rgba(139,111,71,0.06) 1px, transparent 1px, transparent 26px),
+        linear-gradient(170deg, #d8c39a, #c2a877);
+    border-radius: 3px;
+    z-index: 2;
+    transition: transform 0.9s ease-in-out 0.4s;
+    box-shadow: inset 0 0 45px rgba(92, 64, 51, 0.45), 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Envelope Open State */
+.envelope-container.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.envelope-container.open .flap::after,
+.envelope-container.open .envelope::before {
+    opacity: 0;
+}
+.envelope-container.open .paper {
+    transform: translateY(-115px);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ===================================================================
+   LETTER SCENE
+   =================================================================== */
+.text-content {
+    min-height: 250px;
+}
+
+.handwritten p {
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    font-size: 2.3rem;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 4px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.5s forwards;
+}
+
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buttons-container {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.buttons-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Buttons — gilded card stock, small-caps serif */
+.btn {
+    padding: 12px 26px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(160deg, var(--wine-light), var(--wine));
+    color: var(--gold-light);
+    box-shadow: 0 4px 15px rgba(110, 34, 54, 0.5);
+}
+.btn-primary:hover {
+    background: linear-gradient(160deg, var(--wine), #501827);
+    transform: scale(1.05);
+}
+
+.btn-evasive {
+    background: var(--paper);
+    color: var(--wine);
+    position: relative;
+    z-index: 50;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+}
+
+/* Floating Reaction Animation */
+.reaction-toast {
+    position: fixed;
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.3rem;
+    pointer-events: none;
+    z-index: 100;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.7);
+    animation: floatUpFade 0.8s forwards;
+}
+
+@keyframes floatUpFade {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.3); }
+}
+
+/* ===================================================================
+   CELEBRATION / GIFT / LOADING
+   =================================================================== */
+.yay-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    margin-bottom: 20px;
+    color: var(--wine);
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(110,34,54,0.25);
+}
+.dancing-cat { width: 180px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid var(--gold); }
+.gift-text { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 20px; font-weight: 700; color: var(--ink); }
+.gift-emoji { font-size: 6rem; margin-bottom: 30px; animation: bounce 2s infinite; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3)); }
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-25px); }
+    60% { transform: translateY(-12px); }
+}
+.progress-bar-container { width: 100%; height: 16px; background: rgba(61,43,31,0.15); border-radius: 10px; margin-top: 20px; overflow: hidden; box-shadow: inset 0 2px 5px rgba(0,0,0,0.25); }
+.progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--wine), var(--gold)); transition: width 3s linear; }
+
+.confession-text p {
+    font-style: italic;
+}
+
+.droop-heart {
+    font-size: 3.5rem;
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: droopIn 1.4s ease-out forwards;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+}
+@keyframes droopIn {
+    0% { opacity: 0; transform: translateY(-12px) rotate(0deg); }
+    60% { opacity: 1; transform: translateY(4px) rotate(10deg); }
+    100% { opacity: 1; transform: translateY(2px) rotate(5deg); }
+}
+
+/* ===================================================================
+   RICK ROLL (kept punchy and deliberately off-theme — that's the joke)
+   =================================================================== */
+#scene-rickroll { background: #000; flex-direction: column; }
+.rickroll-text { position: absolute; top: 15%; font-size: 3rem; color: #ff3333; text-align: center; z-index: 30; text-shadow: 3px 3px 15px black; width: 100%; font-weight: 900; font-family: 'Playfair Display', serif; }
+#rickroll-video { width: 100%; height: 100%; object-fit: cover; z-index: 25; }
+.confetti { position: absolute; width: 12px; height: 12px; z-index: 100; animation: fall linear forwards; border-radius: 2px; }
+@keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }

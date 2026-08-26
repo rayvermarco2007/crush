@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For my crush</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="yehey-audio" src="yehey.mp3"></audio>
+
+    <section id="scene-envelope" class="scene active">
+        <div class="envelope-container" id="envelope-btn">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="paper"></div>
+                <div class="pocket"></div>
+            </div>
+            <p class="instruction">Click the envelope</p>
+        </div>
+    </section>
+
+    <section id="scene-letter" class="scene">
+        <div class="glass-panel letter-panel">
+            <div id="typewriter-text" class="text-content handwritten"></div>
+            <div class="buttons-container hidden" id="choice-buttons">
+                <button class="btn btn-primary" id="btn-forgive">❤️ OFC</button>
+                <button class="btn btn-evasive" id="btn-not-yet">😢  NOT GONNA HAPPEN</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-celebration" class="scene">
+        <div class="glass-panel text-center">
+            <h1 class="yay-text">YAY!!<br>THANK YOUUU!!<br>❤️❤️❤️</h1>
+            <img src="dancing-cat.gif" alt="Dancing Cat" class="dancing-cat">
+        </div>
+    </section>
+
+    <section id="scene-gift" class="scene">
+        <div class="glass-panel text-center">
+            <h2 class="gift-text">Because you like me too...<br>I have a gift for you.</h2>
+            <div class="gift-emoji">🎁</div>
+            <button class="btn btn-primary" id="btn-open-gift">Open Gift</button>
+        </div>
+    </section>
+
+    <section id="scene-loading" class="scene">
+        <div class="glass-panel text-center">
+            <h2>Preparing your surprise...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-rickroll" class="scene">
+        <h1 class="rickroll-text">FLOWERS FOR YOU</h1>
+        <img id="rickroll-video" src="flower.gif" alt="flower">
+    </section>
+
+    <section id="scene-confession" class="scene">
+        <div class="glass-panel text-center">
+            <div class="droop-heart">☹️</div>
+            <div id="confession-text" class="text-content handwritten confession-text"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
